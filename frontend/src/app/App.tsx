@@ -1,0 +1,25 @@
+import { BrowserRouter, Routes, Route } from "react-router-dom"
+import SignInPage from "@/app/pages/SignInPage"
+import SignUpPage from "@/app/pages/SignUpPage"
+
+import { AppLayout } from "@/app/layout/AppLayout"
+import { HomePage } from "@/app/pages/HomePage"
+import { NotFoundPage } from "@/app/pages/NotFoundPage"
+import NoteDetailPage from "@/app/pages/NoteDetailPage"
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/sign-in" element={<SignInPage />} />
+        <Route path="/sign-up" element={<SignUpPage />} />
+
+        <Route element={<AppLayout />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/notes/:id" element={<NoteDetailPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
+  )
+}
